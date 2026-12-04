@@ -39,8 +39,18 @@ const homeBtn = document.getElementById("homeBtn");
 
 const logoutBtn = document.getElementById("logoutBtn");
 
+const deliveryNoticeBtn = document.getElementById("deliveryNoticeBtn");
 
 // ---------- LINK ----------
+
+deliveryNoticeBtn.onclick = function(){
+
+  window.open(
+    "https://sites.google.com/view/kimigo-nalaikh/home/%D1%85%D2%AF%D1%80%D0%B3%D1%8D%D0%BB%D1%82-%D0%B1%D2%AF%D1%80%D1%82%D0%B3%D2%AF%D2%AF%D0%BB%D1%8D%D1%85?authuser=0",
+    "_blank"
+  );
+
+};
 
 freeAddressBtn.onclick = function(){
 
@@ -130,37 +140,112 @@ fetch(API_URL + "?action=search&phone=" + phone)
 
 .then(data => {
 
-console.log(data);
-console.log(data[0]);
+  console.log(data);
 
-barcodeList.innerHTML = "";
+  barcodeList.innerHTML = "";
 
-data.forEach(item => {
+  // "ирсэн бараа" гэсэн бичвэрийг BARCODE гэж тоолохгүй
+  const validBarcodes = data.filter(item => {
 
-barcodeList.innerHTML += `<div class="barcode-item">  ${item.barcode} </div>`;
+    const value = String(item.barcode || "").trim();
+
+    return value !== "" &&
+           value.toLowerCase() !== "ирсэн бараа";
+
+  });
+
+  // Туслах гэсэн тэмдэглэгээ байгаа эсэх
+  const hasAssistant = validBarcodes.some(item =>
+    String(item.barcode).toLowerCase().includes("туслах")
+  );
+
+  // BARCODE харуулахдаа туслах гэдэг үгийг нуух
+  validBarcodes.forEach(item => {
+
+    const cleanBarcode = String(item.barcode)
+      .replace(/\s*туслах\s*/gi, "")
+      .trim();
+
+    barcodeList.innerHTML += `
+      <div class="barcode-item">
+        ${cleanBarcode}
+      </div>
+    `;
+
+  });
+
+  // Нийт тоо
+  const qty = validBarcodes.length;
+
+  totalCount.innerText = qty;
+
+  const cargoMessage = document.getElementById("cargoMessage");
+
+  // Ачаа байхгүй
+  if (qty === 0) {
+
+    cargoMessage.innerHTML = `
+      <div class="empty-cargo-message">
+        Танд одоогоор ачаа ирээгүй байна.
+      </div>
+    `;
+
+  }
+
+  // Туслах агуулахад ачаа байгаа
+  else if (hasAssistant) {
+
+    cargoMessage.innerHTML = `
+      <div class="cargo-description">
+
+        - Таны ${qty} ачаа манай туслах агуулахад байршсан байна.
+        Та ачаагаа зөвхөн хүргэлтээр авах боломжтой.
+
+      </div>
+
+      <div class="cargo-description">
+
+        - Хүргэлтийн үнэ: 5,000–8,000₮ байна.
+        (Тан дээр ирсэн бүх барааг багцлаад хүргэх үнэ болно.)
+
+      </div>
+    `;
+
+  }
+
+  // Содон үйлчилгээний төвд ачаа байгаа
+  else {
+
+    cargoMessage.innerHTML = `
+      <div class="cargo-description">
+
+        - Таны доорх ${qty} ачаа Содон үйлчилгээний төвд байршиж байна.
+        Та биечлэн очих эсвэл хүргэлтээр авах боломжтой.
+
+      </div>
+
+      <div class="cargo-description">
+
+        - Хүргэлтийн үнэ: 5,000–8,000₮ байна.
+        (Тан дээр ирсэн бүх барааг багцлаад хүргэх үнэ болно.)
+
+      </div>
+    `;
+
+  }
+
+  checkButton.classList.remove("loading");
+  checkText.innerText = "нэвтрэх";
+
+  localStorage.setItem("loggedIn", "true");
+  localStorage.setItem("phone", phone);
+
+  profilePhone.innerText = phone;
+
+  loginScreen.style.display = "none";
+  profileScreen.style.display = "block";
 
 });
-
-totalCount.innerText = data.length;
-
-
-
-checkButton.classList.remove("loading");
-checkText.innerText = "нэвтрэх";
-
-localStorage.setItem("loggedIn", "true");
-localStorage.setItem("phone", phone);
-
-
-profilePhone.innerText = phone;
-
-loginScreen.style.display = "none";
-profileScreen.style.display = "block";
-
-
-});
-
-
 
 };
 

@@ -980,3 +980,67 @@ LOGIN FOOTER
     font-weight:bold;
 
 }
+
+/* CARGO MESSAGE */
+
+#cargoMessage {
+    font-size: 17px;
+    line-height: 27px;
+    font-weight: 600;
+    color: #207a32;
+}
+
+.cargo-description {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.cargo-description:last-child {
+    margin-bottom: 0;
+}
+
+.empty-cargo-message {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    padding: 15px 5px;
+    line-height: 30px;
+}
+
+/* NOTICE BUTTON */
+
+.notice-button {
+    display: block;
+    width: max-content;
+    margin: 12px 0 0 auto;
+    padding: 10px 16px;
+    background: #62b82f;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.18);
+}
+
+/* DELIVERY NOTICE BUTTON */
+
+.delivery-notice-area {
+    display: flex;
+    justify-content: center;
+    margin-top: -12px;
+    margin-bottom: 25px;
+}
+
+#deliveryNoticeBtn {
+    padding: 10px 16px;
+    background: #e53935;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.18);
+}
+

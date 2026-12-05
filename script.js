@@ -178,7 +178,8 @@ fetch(API_URL + "?action=search&phone=" + phone)
   const qty = validBarcodes.length;
 
   totalCount.innerText = qty;
-
+  
+deliveryNoticeBtn.disabled = (qty === 0);
   const cargoMessage = document.getElementById("cargoMessage");
 
   // Ачаа байхгүй

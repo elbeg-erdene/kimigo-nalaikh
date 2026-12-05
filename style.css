@@ -1044,3 +1044,30 @@ LOGIN FOOTER
     box-shadow: 0 4px 8px rgba(0,0,0,0.18);
 }
 
+/* DELIVERY BUTTON ANIMATION */
+
+#deliveryNoticeBtn {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    animation: deliveryFloat 2s ease-in-out infinite;
+}
+
+@keyframes deliveryFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* QTY = 0 үед товч идэвхгүй */
+
+#deliveryNoticeBtn:disabled {
+    animation: none;
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+

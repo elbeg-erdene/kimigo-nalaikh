@@ -187,7 +187,7 @@ deliveryNoticeBtn.disabled = (qty === 0);
 
     cargoMessage.innerHTML = `
       <div class="empty-cargo-message">
-        Танд одоогоор ачаа ирээгүй байна.
+        Танд одоогоор ачаа ирээгүй байна. Free shipping-гүй бусад ачааг манай төлбөртэй каргогоор захиалан авахыг хүсвэл доорх "Төлбөртэй хаяг холбох"-г дарна уу
       </div>
     `;
 

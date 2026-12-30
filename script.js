@@ -293,3 +293,12 @@ checkButton.click();
 }
 
 };
+
+function closeAnnouncement() {
+    document
+        .getElementById("announcementPopup")
+        .classList.remove("active");
+}
+
+
+
